@@ -1,69 +1,92 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Video editing portfolio of Kshitij Bhagwat.">
-  <title>Kshitij Bhagwat | Video Editor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kshitij Bhagwat | Video Editor</title>
+<meta name="description" content="Portfolio of Kshitij Bhagwat, video editor.">
+<meta name="theme-color" content="#090D18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="glow glow-one"></div><div class="glow glow-two"></div>
-  <header class="topbar glass">
-    <a class="brand" href="#">KB<span>.</span></a>
-    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
-  </header>
+<div class="ambient" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow"><span class="dot"></span> VIDEO EDITOR · CREATIVE STORYTELLER</p>
-      <h1>Turning ideas into<br><span>visual experiences.</span></h1>
-      <p class="intro">I'm Kshitij Bhagwat. I create engaging videos and visual stories through thoughtful editing, motion and design.</p>
-      <div class="hero-actions"><a class="button primary" href="#work">Explore my work ↘</a><a class="button secondary" href="#contact">Get in touch</a></div>
-      <div class="hero-note glass"><span>✦</span><div><strong>Creative editing. Clear storytelling.</strong><small>Selected work & creative experiments</small></div></div>
-    </section>
+<header class="nav glass" id="nav">
+  <a class="logo" href="#home" aria-label="Kshitij Bhagwat, home">KB<span>.</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="#work">Work</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Let's talk</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
 
-    <section id="work" class="section">
-      <div class="section-heading"><div><p class="eyebrow">PORTFOLIO</p><h2>Selected work<span>.</span></h2></div><p class="section-copy">A selection of video and design projects.<br>More details coming soon.</p></div>
-      <div class="project-grid">
-        <article class="project-card glass">
-          <div class="video-wrap"><div class="video-placeholder"><span>▶</span><small>YOUTUBE VIDEO PREVIEW</small></div></div>
-          <div class="project-info"><div><p class="project-type">VIDEO EDITING · PROJECT 01</p><h3>Your project title</h3></div><span class="arrow">↗</span></div>
-          <p class="project-desc">Add a short description of the video, your role and the creative approach.</p>
-          <div class="tags"><span>Premiere Pro</span><span>After Effects</span></div>
-        </article>
-        <article class="project-card glass">
-          <div class="video-wrap"><div class="video-placeholder alt"><span>▶</span><small>YOUTUBE VIDEO PREVIEW</small></div></div>
-          <div class="project-info"><div><p class="project-type">VIDEO EDITING · PROJECT 02</p><h3>Your project title</h3></div><span class="arrow">↗</span></div>
-          <p class="project-desc">Add a short description of the video, your role and the creative approach.</p>
-          <div class="tags"><span>DaVinci Resolve</span><span>Color Grading</span></div>
-        </article>
-        <article class="project-card glass">
-          <div class="video-wrap"><div class="video-placeholder third"><span>▶</span><small>YOUTUBE VIDEO PREVIEW</small></div></div>
-          <div class="project-info"><div><p class="project-type">DESIGN · PROJECT 03</p><h3>Your design title</h3></div><span class="arrow">↗</span></div>
-          <p class="project-desc">Add details about the design, the goal and the tools you used.</p>
-          <div class="tags"><span>Photoshop</span><span>Graphic Design</span></div>
-        </article>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow">Video editor</p>
+      <h1>Turning ideas into <span class="grad">visual experiences.</span></h1>
+      <p class="lead">I'm Kshitij Bhagwat. I turn raw footage and ideas into engaging videos through thoughtful editing and motion.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">Explore my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
-      <p class="hint">These are sample cards. We'll replace them with your real YouTube links and project details.</p>
-    </section>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="screen glass tilt">
+        <div class="preview"><span class="play"></span></div>
+        <div class="timeline">
+          <div class="row"><b style="left:2%;width:28%"></b><b class="c" style="left:33%;width:22%"></b><b style="left:58%;width:36%"></b></div>
+          <div class="row"><b class="c" style="left:8%;width:40%"></b><b style="left:52%;width:30%"></b></div>
+          <div class="row"><b style="left:0;width:18%"></b><b class="c" style="left:22%;width:44%"></b><b style="left:70%;width:24%"></b></div>
+          <i class="head"></i>
+        </div>
+      </div>
+      <div class="chip glass c1">Premiere Pro</div>
+      <div class="chip glass c2">After Effects</div>
+    </div>
+  </section>
 
-    <section id="about" class="section about-grid">
-      <div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Hi, I'm Kshitij<span>.</span></h2></div>
-      <div class="glass about-card"><p>I'm a video editor who enjoys shaping raw footage into engaging stories. I focus on pacing, visuals, sound and details that make every project feel complete.</p><p class="eyebrow tools-label">TOOLS I USE</p><div class="tags"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Photoshop</span></div></div>
-    </section>
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-    <section id="contact" class="section contact glass">
-      <p class="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's create something<br><span>worth watching.</span></h2>
-      <a class="button primary" href="mailto:YOUR_EMAIL@example.com">Contact me ↗</a>
-      <p class="contact-note">Replace the email address and add your social links when you're ready.</p>
-    </section>
-  </main>
-  <footer><span>© 2026 Kshitij Bhagwat</span><span>Designed with intention. Edited with passion.</span></footer>
-  <script src="script.js"></script>
+  <section id="tools">
+    <h2>Software I use</h2>
+    <div class="tools">
+      <div class="glass tool"><span class="tile pr">Pr</span><h3>Adobe Premiere Pro</h3></div>
+      <div class="glass tool"><span class="tile ae">Ae</span><h3>Adobe After Effects</h3></div>
+      <div class="glass tool"><span class="tile ca">Ca</span><h3>Canva</h3></div>
+      <div class="glass tool"><span class="tile cc">Cc</span><h3>CapCut</h3></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="glass about">
+      <h2>About me</h2>
+      <p>I'm Kshitij Bhagwat, a video editor. I turn raw footage and ideas into clear, engaging videos, using Premiere Pro and CapCut for editing, After Effects for motion, and Canva for design.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="glass contact">
+      <h2>Let's work together.</h2>
+      <p>Have a video in mind? Get in touch.</p>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; <span id="year"></span> Kshitij Bhagwat</footer>
+
+<dialog id="dlg" aria-label="Project preview">
+  <button id="close" aria-label="Close preview">&times;</button>
+  <div id="stage"></div>
+</dialog>
+<script src="script.js"></script>
 </body>
 </html>
