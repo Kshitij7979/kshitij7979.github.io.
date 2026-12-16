@@ -17,7 +17,8 @@ const PROJECTS = [
 
 // Fill in whatever you want visitors to see. Leave "" to hide a button.
 const CONTACT = {
-  email: "",      // example: "name@gmail.com"
+  email: "kshitij0105@gmail.com",
+  phone: "+91 9552948047",
   instagram: "",  // example: "https://instagram.com/yourname"
   linkedin: "",   // example: "https://linkedin.com/in/yourname"
   youtube: ""     // example: "https://youtube.com/@yourchannel"
@@ -92,10 +93,10 @@ menu.addEventListener("click", e => {
 });
 
 /* Contact buttons */
-const labels = { email: "Email", instagram: "Instagram", linkedin: "LinkedIn", youtube: "YouTube" };
+const labels = { email: "Email me", phone: "Call me", instagram: "Instagram", linkedin: "LinkedIn", youtube: "YouTube" };
 const links = Object.keys(labels).filter(k => CONTACT[k]).map(k => {
-  const href = k === "email" ? "mailto:" + CONTACT[k] : CONTACT[k];
-  return `<a href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener"'}>${labels[k]}</a>`;
+  const href = k === "email" ? "mailto:" + CONTACT[k] : k === "phone" ? "tel:" + CONTACT[k].replace(/[^+\d]/g, "") : CONTACT[k];
+  return `<a href="${esc(href)}" ${k === "email" || k === "phone" ? "" : 'target="_blank" rel="noopener"'}>${k === "phone" ? esc(CONTACT.phone) : labels[k]}</a>`;
 });
 $("#links").innerHTML = links.length ? links.join("") : "<p>Contact details coming soon.</p>";
 

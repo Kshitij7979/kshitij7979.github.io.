@@ -94,16 +94,24 @@ h1{font-size:clamp(2.6rem,6.2vw,5rem);margin-bottom:24px}
 .sw span{font-size:.78rem;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
 
 /* Tools */
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .tool{padding:32px 20px;text-align:center}
 .tool:hover{transform:translateY(-6px)}
 .tile{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 18px;border-radius:22px;font:700 1.7rem 'Space Grotesk',sans-serif;color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 12px 30px -8px rgba(0,0,0,.6)}
 .pr{background:linear-gradient(145deg,#2a1d6e,#9a8cff)}.ae{background:linear-gradient(145deg,#1a1a5e,#8b7cff 90%)}
-.ca{background:linear-gradient(145deg,#2b7bd6,#55d6e8)}.cc{background:linear-gradient(145deg,#1b2338,#55d6e8 140%)}
+.ps{background:linear-gradient(145deg,#06223a,#31a8ff)}.ca{background:linear-gradient(145deg,#2b7bd6,#55d6e8)}.cc{background:linear-gradient(145deg,#1b2338,#55d6e8 140%)}
 .tool h3{font-size:1.05rem}
+.tools.ai{grid-template-columns:repeat(3,1fr);margin-top:20px}.ai .tile{font-size:1.25rem}
+.gp{background:linear-gradient(145deg,#0f3d33,#55d6b4)}.ge{background:linear-gradient(145deg,#243a8f,#8b7cff)}.ag{background:linear-gradient(145deg,#1d2f5a,#55d6e8)}
+@media(max-width:520px){.ai .tool{padding:24px 8px}.ai .tool h3{font-size:.9rem}}
 
 /* About and contact */
 .about,.contact{padding:clamp(28px,5vw,56px)}
+.skills{margin-top:26px}.more{text-align:center;margin-top:34px}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.job{padding:28px 26px}.job h3{font-size:1.25rem;margin:6px 0 2px}
+.when{font-size:.82rem;font-weight:600;color:var(--cy)}.org{color:var(--muted);margin-bottom:14px}
+.job ul{padding-left:18px;color:var(--muted);font-size:.95rem}.job li+li{margin-top:8px}
 .about p{font-size:1.15rem;max-width:62ch;color:var(--muted)}
 .contact{text-align:center}
 .contact p{color:var(--muted)}
@@ -122,7 +130,7 @@ dialog::backdrop{background:rgba(9,13,24,.78);-webkit-backdrop-filter:blur(10px)
 /* Tablet and phone */
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;padding-top:120px;min-height:0;gap:30px}
-  .tools{grid-template-columns:repeat(2,1fr)}
+  .tools{grid-template-columns:repeat(2,1fr)}.tool:last-child{grid-column:1/-1}.ai .tool:last-child{grid-column:auto}.exp{grid-template-columns:1fr}
   .chip{display:none}
 }
 @media(max-width:720px){
