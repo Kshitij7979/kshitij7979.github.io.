@@ -156,23 +156,3 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) rail.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
 rail.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
-
-/* ---- Dot-matrix portrait ---- */
-(function () {
-  const c = $("#dots"); if (!c) return;
-  c.width = c.height = 720;
-  const x = c.getContext("2d"), im = new Image();
-  im.onload = () => {
-    const N = 96, o = document.createElement("canvas"); o.width = o.height = N;
-    const g = o.getContext("2d"); g.drawImage(im, 0, 0, N, N);
-    const d = g.getImageData(0, 0, N, N).data, S = c.width / N;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const k = (j * N + i) * 4; if (d[k + 3] < 128) continue;
-      const l0 = (0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]) / 255;
-      const l = Math.pow(Math.min(1, Math.max(0, (l0 - 0.05) / 0.5)), 0.7);   // more contrast
-      x.beginPath(); x.arc((i + 0.5) * S, (j + 0.5) * S, S * 0.54 * (0.1 + 0.9 * l), 0, 6.283);
-      x.fillStyle = `hsl(${190 + (i / N) * 60} 80% ${80 + l * 16}%)`; x.fill();
-    }
-  };
-  im.src = "photo.webp";
-})();
