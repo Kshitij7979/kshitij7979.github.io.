@@ -28,6 +28,14 @@ const PROJECTS = [
 
 ];
 
+// Wacky Verse videos (they play inside the site). platform: "youtube" or "instagram"
+const WV_VIDEOS = [
+  { platform: "youtube", url: "https://youtube.com/shorts/E5kG0ji8NsM", title: "Germany & Switzerland Built a Bridge That Missed by 54 CM! 🌉😱" },
+  { platform: "youtube", url: "https://youtube.com/shorts/ksvhJzuKvyA", title: "Why Breaking a Golf Ball Makes It Fly 2X Farther! ⛳🤯" },
+  { platform: "instagram", url: "https://www.instagram.com/reel/DgnRFOQocz0/", title: "What If Earth Stopped Spinning for Just 1 Second? 🌍" },
+  { platform: "instagram", url: "https://www.instagram.com/reel/Dg7rA2gCgan/", title: "The Soldier Who Fought WWII for 29 Years After It Ended 🤯 | Hiroo Onoda" }
+];
+
 /* ===================== ENGINE ===================== */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -143,12 +151,14 @@ const ICONS = {
 };
 document.querySelectorAll(".track").forEach(t =>
   t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/<span class="mi"/g, '<span class="mi dup" aria-hidden="true"')));
-document.querySelectorAll("img[data-i]").forEach(img => {
+function initIcons(root = document) { root.querySelectorAll("img[data-i]:not([data-ok])").forEach(img => { img.dataset.ok = 1;
   const list = ICONS[img.dataset.i] || []; let n = 0;
   const fail = () => { if (++n < list.length) img.src = list[n]; else { const s = document.createElement("span"); s.className = "fb"; s.textContent = img.dataset.fb; img.replaceWith(s); } };
   img.addEventListener("error", fail);
   if (list.length) img.src = list[0]; else fail();
-});
+  });
+}
+initIcons();
 
 /* ---- Chapter index follows the scroll ---- */
 const rail = [...document.querySelectorAll(".rail a")];
@@ -156,3 +166,27 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) rail.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
 rail.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+
+/* ---- Wacky Verse: vertical videos play inside the site ---- */
+const wvGrid = $("#wvgrid");
+const wvId = v => (v.url.match(/(?:shorts\/|reel\/|v=|youtu\.be\/)([\w-]+)/) || [])[1];
+wvGrid.innerHTML = WV_VIDEOS.map((v, i) => {
+  const id = wvId(v), yt = v.platform === "youtube";
+  return `<article class="wv-card ${yt ? "yt" : "ig"}" tabindex="0" role="button" data-i="${i}" aria-label="Play ${esc(v.title)}">${yt ? `<img class="bg" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ""}<span class="plat ib sm"><img data-i="${v.platform}" data-fb="${yt ? "YT" : "Ig"}" alt="" width="20" height="20"></span><span class="pbtn"></span><span class="cap">${esc(v.title)}</span></article>`;
+}).join("");
+initIcons(wvGrid);
+function openWV(i) {
+  const v = WV_VIDEOS[i]; if (!v) return;
+  const id = wvId(v), yt = v.platform === "youtube";
+  stage.className = "tall" + (yt ? "" : " ig");
+  stage.innerHTML = yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : `<iframe src="https://www.instagram.com/reel/${id}/embed/" title="${esc(v.title)}" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  $("#info").innerHTML = `<h3>${esc(v.title)}</h3><p class="stack"><a href="${esc(v.url)}" target="_blank" rel="noopener">${yt ? "Watch on YouTube" : "Open on Instagram"}</a></p>`;
+  dlg.showModal();
+}
+wvGrid.addEventListener("click", e => { const c = e.target.closest(".wv-card"); if (c) openWV(+c.dataset.i); });
+wvGrid.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const c = e.target.closest(".wv-card"); if (c) { e.preventDefault(); openWV(+c.dataset.i); }
+});

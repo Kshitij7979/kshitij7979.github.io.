@@ -209,3 +209,25 @@ h1{font-size:clamp(2.3rem,4.4vw,3.6rem)}
 .dotcircle img,.portrait img{border-radius:50%;object-position:center}
 .o1{opacity:.38}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+/* ---- v4: Wacky Verse ---- */
+.wv{padding:0;overflow:hidden}.wv-body{padding:clamp(24px,4vw,48px)}
+.wv-banner{aspect-ratio:16/5;overflow:hidden}.wv-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.wv-top{display:flex;gap:24px;align-items:center;margin-bottom:30px}.wv-top h2{margin-bottom:6px}
+.wv-logo{width:110px;height:110px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.4);box-shadow:0 10px 40px -8px rgba(139,124,255,.7)}
+.wv-tag{color:var(--cy)!important;font-weight:600;margin-bottom:8px}
+.wv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.wv-card{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;cursor:pointer;background:#111a2c;border:1px solid rgba(255,255,255,.16);transition:transform .3s}
+.wv-card:hover{transform:translateY(-6px)}
+.wv-card .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wv-card.ig{background:linear-gradient(160deg,#833ab4,#fd1d1d 60%,#fcb045)}
+.wv-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
+.wv-card .pbtn{z-index:2}
+.wv-card .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px;font-size:.85rem;font-weight:600;line-height:1.3}
+.wv-card .plat{position:absolute;top:10px;left:10px;z-index:2}
+.ib.sm{width:34px;height:34px;border-radius:10px}.ib.sm img{width:20px;height:20px}
+#stage.tall{aspect-ratio:9/16;height:min(80vh,780px);width:auto;max-width:94vw;margin:0 auto}
+#stage.tall.ig{aspect-ratio:auto;width:min(400px,94vw);height:min(82vh,760px)}
+#stage.tall+#info{text-align:center}#info a{text-decoration:underline}
+@media(max-width:900px){.wv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wv-top{flex-direction:column;text-align:center}}
