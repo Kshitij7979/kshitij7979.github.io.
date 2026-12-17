@@ -197,3 +197,5 @@ footer{display:flex;justify-content:space-between;gap:16px;width:min(1120px,calc
 @media(max-width:1000px){#menu{gap:20px}}
 @media(max-width:900px){.dotcircle{margin:0 auto;width:min(320px,80%)}.res-grid,.wv-links,.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.track{flex-wrap:wrap;width:auto}.mi.dup{display:none}}
+
+.dotcircle.glass{background:radial-gradient(circle at 50% 38%,rgba(9,13,24,.82),rgba(9,13,24,.45))}
