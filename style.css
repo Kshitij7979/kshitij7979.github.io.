@@ -200,3 +200,12 @@ footer{display:flex;justify-content:space-between;gap:16px;width:min(1120px,calc
 
 .dotcircle.glass{background:radial-gradient(circle at 30% 20%,rgba(139,124,255,.55),rgba(85,214,232,.25) 70%)}
 .dotcircle img{width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block}
+
+/* ---- v3: headline fit, round photo on white, softer glow ---- */
+.hero{grid-template-columns:1.2fr .8fr}
+h1{font-size:clamp(2.3rem,4.4vw,3.6rem)}
+.grad{font-size:1.12em;white-space:nowrap}
+.dotcircle.glass,.portrait{background:#fff}
+.dotcircle img,.portrait img{border-radius:50%;object-position:center}
+.o1{opacity:.38}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
