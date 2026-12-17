@@ -2,74 +2,90 @@
    EDIT THIS PART ONLY. Everything below the line is the engine.
    ============================================================ */
 
-// Add your projects here. Copy one block, fill it in, and put a comma between blocks.
-// Example (remove the // at the start of each line to use it):
+// Add your work here. Copy one block, fill it in, and put a comma after each block.
+// Remove the // at the start of each line to use an example.
+//
+// A VIDEO (type "video", needs a YouTube link):
 //   {
+//     type: "video",
 //     title: "Your project title",
 //     category: "Promo",
 //     description: "One or two lines about the project.",
 //     software: ["Premiere Pro", "After Effects"],
 //     youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
 //   },
+//
+// A GRAPHIC DESIGN (type "design", needs an image file uploaded to an "images" folder on GitHub):
+//   {
+//     type: "design",
+//     title: "Your design title",
+//     category: "Poster",
+//     description: "One or two lines about the design.",
+//     software: ["Photoshop"],
+//     image: "images/your-design.jpg"
+//   },
 const PROJECTS = [
 
 ];
-
-// Fill in whatever you want visitors to see. Leave "" to hide a button.
-const CONTACT = {
-  email: "kshitij0105@gmail.com",
-  phone: "+91 9552948047",
-  instagram: "",  // example: "https://instagram.com/yourname"
-  linkedin: "",   // example: "https://linkedin.com/in/yourname"
-  youtube: ""     // example: "https://youtube.com/@yourchannel"
-};
 
 /* ===================== ENGINE ===================== */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ytId = u => { const m = (u || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; };
 
-const grid = $("#grid"), filters = $("#filters");
-let activeCat = "All";
+const grid = $("#grid"), filters = $("#filters"), tabs = $(".tabs");
+let activeType = "video", activeCat = "All";
+const ofType = () => PROJECTS.filter(p => (p.type || "video") === activeType);
 
 function renderFilters() {
-  const cats = [...new Set(PROJECTS.map(p => p.category).filter(Boolean))];
-  if (cats.length < 2) { filters.innerHTML = ""; return; }
-  filters.innerHTML = ["All", ...cats].map(c =>
+  const cats = [...new Set(ofType().map(p => p.category).filter(Boolean))];
+  filters.innerHTML = cats.length < 2 ? "" : ["All", ...cats].map(c =>
     `<button type="button" aria-pressed="${c === activeCat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 
 function renderGrid() {
-  if (!PROJECTS.length) {
+  grid.className = "grid " + activeType;
+  const list = ofType();
+  if (!list.length) {
     grid.innerHTML = [1, 2, 3].map(() =>
-      `<article class="card glass ph"><div class="thumb"></div><div class="body"><h3>Project coming soon</h3><p>New work is being added.</p></div></article>`).join("");
+      `<article class="card glass ph"><div class="thumb"></div><div class="body"><h3>Coming soon</h3><p>New ${activeType === "video" ? "videos are" : "designs are"} being added.</p></div></article>`).join("");
     return;
   }
-  grid.innerHTML = PROJECTS.map((p, i) => ({ p, i })).filter(({ p }) => activeCat === "All" || p.category === activeCat).map(({ p, i }) => {
-    const id = ytId(p.youtube);
-    const img = p.thumbnail || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
-    return `<article class="card glass tilt" tabindex="0" role="button" data-i="${i}" aria-label="Watch ${esc(p.title)}">
-      <div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}<span class="pbtn"></span></div>
+  grid.innerHTML = list.filter(p => activeCat === "All" || p.category === activeCat).map(p => {
+    const i = PROJECTS.indexOf(p), id = ytId(p.youtube);
+    const img = p.thumbnail || p.image || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
+    return `<article class="card glass tilt" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(p.title)}">
+      <div class="thumb">${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">` : ""}<span class="pbtn"></span></div>
       <div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
       <div class="sw">${(p.software || []).map(s => `<span>${esc(s)}</span>`).join("")}</div></div></article>`;
   }).join("");
 }
 
+tabs.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  activeType = b.dataset.type; activeCat = "All";
+  tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+  renderFilters(); renderGrid();
+});
 filters.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   activeCat = b.dataset.cat; renderFilters(); renderGrid();
 });
 
-/* Video plays inside the site */
+/* Videos play inside the site; designs open large */
 const dlg = $("#dlg"), stage = $("#stage");
 function openProject(i) {
   const p = PROJECTS[i]; if (!p) return;
-  const id = ytId(p.youtube);
+  const id = ytId(p.youtube), pic = p.image || p.thumbnail;
   if (id) {
+    stage.className = "";
     stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  } else if (p.thumbnail) {
-    stage.innerHTML = `<img src="${esc(p.thumbnail)}" alt="${esc(p.title)}">`;
+  } else if (pic) {
+    stage.className = "img";
+    stage.innerHTML = `<img src="${esc(pic)}" alt="${esc(p.title)}">`;
   } else return;
+  const sw = (p.software || []).join(", ");
+  $("#info").innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${sw ? `<p class="stack">Software used: ${esc(sw)}</p>` : ""}`;
   dlg.showModal();
 }
 grid.addEventListener("click", e => { const c = e.target.closest(".card[data-i]"); if (c) openProject(+c.dataset.i); });
@@ -77,7 +93,7 @@ grid.addEventListener("keydown", e => {
   if (e.key !== "Enter" && e.key !== " ") return;
   const c = e.target.closest(".card[data-i]"); if (c) { e.preventDefault(); openProject(+c.dataset.i); }
 });
-dlg.addEventListener("close", () => { stage.innerHTML = ""; });   // stops the video
+dlg.addEventListener("close", () => { stage.innerHTML = ""; $("#info").innerHTML = ""; });   // stops the video
 $("#close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
@@ -91,14 +107,6 @@ burger.addEventListener("click", () => {
 menu.addEventListener("click", e => {
   if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
 });
-
-/* Contact buttons */
-const labels = { email: "Email me", phone: "Call me", instagram: "Instagram", linkedin: "LinkedIn", youtube: "YouTube" };
-const links = Object.keys(labels).filter(k => CONTACT[k]).map(k => {
-  const href = k === "email" ? "mailto:" + CONTACT[k] : k === "phone" ? "tel:" + CONTACT[k].replace(/[^+\d]/g, "") : CONTACT[k];
-  return `<a href="${esc(href)}" ${k === "email" || k === "phone" ? "" : 'target="_blank" rel="noopener"'}>${k === "phone" ? esc(CONTACT.phone) : labels[k]}</a>`;
-});
-$("#links").innerHTML = links.length ? links.join("") : "<p>Contact details coming soon.</p>";
 
 /* Glass light follows the pointer; cards tilt slightly (desktop only) */
 if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
@@ -116,3 +124,53 @@ if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion
 
 $("#year").textContent = new Date().getFullYear();
 renderFilters(); renderGrid();
+
+/* ---- Original logos: tries each source in turn; shows a letter badge if none loads ---- */
+const D = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/", SI = "https://cdn.simpleicons.org/";
+const fav = u => "https://www.google.com/s2/favicons?sz=128&domain_url=" + encodeURIComponent(u);
+const ICONS = {
+  pr: [D + "premierepro/premierepro-original.svg", D + "premierepro/premierepro-plain.svg"],
+  ae: [D + "aftereffects/aftereffects-original.svg", D + "aftereffects/aftereffects-plain.svg"],
+  ps: [D + "photoshop/photoshop-plain.svg", D + "photoshop/photoshop-original.svg"],
+  canva: [SI + "canva", D + "canva/canva-original.svg"],
+  capcut: [SI + "capcut", fav("https://www.capcut.com")],
+  higgsfield: [fav("https://higgsfield.ai")],
+  flow: [fav("https://labs.google/flow")],
+  youtube: [D + "youtube/youtube-original.svg", SI + "youtube"],
+  instagram: [D + "instagram/instagram-original.svg", SI + "instagram"],
+  facebook: [D + "facebook/facebook-original.svg", SI + "facebook"],
+  linkedin: [D + "linkedin/linkedin-original.svg", D + "linkedin/linkedin-plain.svg", SI + "linkedin"]
+};
+document.querySelectorAll(".track").forEach(t =>
+  t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/<span class="mi"/g, '<span class="mi dup" aria-hidden="true"')));
+document.querySelectorAll("img[data-i]").forEach(img => {
+  const list = ICONS[img.dataset.i] || []; let n = 0;
+  const fail = () => { if (++n < list.length) img.src = list[n]; else { const s = document.createElement("span"); s.className = "fb"; s.textContent = img.dataset.fb; img.replaceWith(s); } };
+  img.addEventListener("error", fail);
+  if (list.length) img.src = list[0]; else fail();
+});
+
+/* ---- Chapter index follows the scroll ---- */
+const rail = [...document.querySelectorAll(".rail a")];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) rail.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+rail.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+
+/* ---- Dot-matrix portrait ---- */
+(function () {
+  const c = $("#dots"); if (!c) return;
+  const x = c.getContext("2d"), im = new Image();
+  im.onload = () => {
+    const N = 112, o = document.createElement("canvas"); o.width = o.height = N;
+    const g = o.getContext("2d"); g.drawImage(im, 0, 0, N, N);
+    const d = g.getImageData(0, 0, N, N).data, S = c.width / N;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const k = (j * N + i) * 4; if (d[k + 3] < 128) continue;
+      const l = (0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]) / 255;
+      x.beginPath(); x.arc((i + 0.5) * S, (j + 0.5) * S, S * 0.5 * (0.22 + 0.78 * l), 0, 6.283);
+      x.fillStyle = `hsl(${185 + (i / N) * 70} 85% ${72 + l * 20}%)`; x.fill();
+    }
+  };
+  im.src = "photo.webp";
+})();
