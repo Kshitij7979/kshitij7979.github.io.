@@ -25,7 +25,51 @@
 //     image: "images/your-design.jpg"
 //   },
 const PROJECTS = [
-
+  {
+    type: "design",
+    title: "AllMiles Navi Mumbai Airport Cab Standee",
+    category: "Standee",
+    description: "Digital standee promoting AllMiles cab bookings at Navi Mumbai International Airport, with fares, app download QR codes and the pickup location.",
+    software: ["Gemini", "Photoshop"],
+    image: "images/allmiles-navi-mumbai-standee.jpg",
+    note: "Company work, AllMiles"
+  },
+  {
+    type: "design",
+    title: "AllMiles Corporate Mobility B2B Flyer",
+    category: "Marketing",
+    description: "B2B flyer promoting AllMiles corporate cab services: fixed pricing, surge savings, airport transfers, employee commute and executive travel.",
+    software: ["Gemini", "Photoshop"],
+    image: "images/allmiles-b2b-flyer.jpg",
+    note: "Company work, AllMiles"
+  },
+  {
+    type: "design",
+    title: "AllMiles Ride Booking WhatsApp Broadcast",
+    category: "Marketing",
+    description: "WhatsApp broadcast creative promoting AllMiles ride bookings, with fixed fares, high cab availability, service benefits and a discount code.",
+    software: ["Gemini", "Photoshop"],
+    image: "images/allmiles-whatsapp-broadcast.jpg",
+    note: "Company work, AllMiles"
+  },
+  {
+    type: "design",
+    title: "AllMiles Premium Cabs Airport Standee",
+    category: "Standee",
+    description: "Standee for AllMiles premium sedan and SUV rides, with a discount code, the pickup pillar location and QR codes to book.",
+    software: ["Photoshop"],
+    image: "images/allmiles-premium-cabs-standee.jpg",
+    note: "Company work, AllMiles"
+  },
+  {
+    type: "design",
+    title: "Spider-Man Spider-Verse Sneaker Ad",
+    category: "Product Ad",
+    description: "Personal concept ad for Spider-Verse-inspired sneakers, built around red-and-blue comic styling and comfort.",
+    software: ["Canva", "Photoshop"],
+    image: "images/spiderman-shoes.jpg",
+    note: "Personal concept"
+  }
 ];
 
 // Wacky Verse videos (they play inside the site). platform: "youtube" or "instagram"
@@ -64,7 +108,7 @@ function renderGrid() {
     const img = p.thumbnail || p.image || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
     return `<article class="card glass tilt" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(p.title)}">
       <div class="thumb">${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">` : ""}<span class="pbtn"></span></div>
-      <div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+      <div class="body"><span class="tag">${esc(p.category)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
       <div class="sw">${(p.software || []).map(s => `<span>${esc(s)}</span>`).join("")}</div></div></article>`;
   }).join("");
 }
@@ -93,7 +137,7 @@ function openProject(i) {
     stage.innerHTML = `<img src="${esc(pic)}" alt="${esc(p.title)}">`;
   } else return;
   const sw = (p.software || []).join(", ");
-  $("#info").innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${sw ? `<p class="stack">Software used: ${esc(sw)}</p>` : ""}`;
+  $("#info").innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${p.note ? `<p class="stack">${esc(p.note)}</p>` : ""}${sw ? `<p class="stack">Software used: ${esc(sw)}</p>` : ""}`;
   dlg.showModal();
 }
 grid.addEventListener("click", e => { const c = e.target.closest(".card[data-i]"); if (c) openProject(+c.dataset.i); });
