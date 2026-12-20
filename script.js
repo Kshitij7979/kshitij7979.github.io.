@@ -15,14 +15,14 @@
 //     youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
 //   },
 //
-// A GRAPHIC DESIGN (type "design", needs an image file uploaded to an "images" folder on GitHub):
+// A GRAPHIC DESIGN (type "design", needs an image file uploaded to GitHub, next to index.html):
 //   {
 //     type: "design",
 //     title: "Your design title",
 //     category: "Poster",
 //     description: "One or two lines about the design.",
 //     software: ["Photoshop"],
-//     image: "images/your-design.jpg"
+//     image: "your-design.jpg"
 //   },
 const PROJECTS = [
   {
@@ -31,7 +31,7 @@ const PROJECTS = [
     category: "Standee",
     description: "Digital standee promoting AllMiles cab bookings at Navi Mumbai International Airport, with fares, app download QR codes and the pickup location.",
     software: ["Gemini", "Photoshop"],
-    image: "images/allmiles-navi-mumbai-standee.jpg",
+    image: "allmiles-navi-mumbai-standee.jpg",
     note: "Company work, AllMiles"
   },
   {
@@ -40,7 +40,7 @@ const PROJECTS = [
     category: "Marketing",
     description: "B2B flyer promoting AllMiles corporate cab services: fixed pricing, surge savings, airport transfers, employee commute and executive travel.",
     software: ["Gemini", "Photoshop"],
-    image: "images/allmiles-b2b-flyer.jpg",
+    image: "allmiles-b2b-flyer.jpg",
     note: "Company work, AllMiles"
   },
   {
@@ -49,7 +49,7 @@ const PROJECTS = [
     category: "Marketing",
     description: "WhatsApp broadcast creative promoting AllMiles ride bookings, with fixed fares, high cab availability, service benefits and a discount code.",
     software: ["Gemini", "Photoshop"],
-    image: "images/allmiles-whatsapp-broadcast.jpg",
+    image: "allmiles-whatsapp-broadcast.jpg",
     note: "Company work, AllMiles"
   },
   {
@@ -58,7 +58,7 @@ const PROJECTS = [
     category: "Standee",
     description: "Standee for AllMiles premium sedan and SUV rides, with a discount code, the pickup pillar location and QR codes to book.",
     software: ["Photoshop"],
-    image: "images/allmiles-premium-cabs-standee.jpg",
+    image: "allmiles-premium-cabs-standee.jpg",
     note: "Company work, AllMiles"
   },
   {
@@ -67,7 +67,7 @@ const PROJECTS = [
     category: "Product Ad",
     description: "Personal concept ad for Spider-Verse-inspired sneakers, built around red-and-blue comic styling and comfort.",
     software: ["Canva", "Photoshop"],
-    image: "images/spiderman-shoes.jpg",
+    image: "spiderman-shoes.jpg",
     note: "Personal concept"
   }
 ];
