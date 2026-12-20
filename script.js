@@ -76,8 +76,9 @@ const PROJECTS = [
 const WV_VIDEOS = [
   { platform: "youtube", url: "https://youtube.com/shorts/E5kG0ji8NsM", title: "Germany & Switzerland Built a Bridge That Missed by 54 CM! 🌉😱" },
   { platform: "youtube", url: "https://youtube.com/shorts/ksvhJzuKvyA", title: "Why Breaking a Golf Ball Makes It Fly 2X Farther! ⛳🤯" },
-  { platform: "instagram", url: "https://www.instagram.com/reel/DgnRFOQocz0/", title: "What If Earth Stopped Spinning for Just 1 Second? 🌍" },
-  { platform: "instagram", url: "https://www.instagram.com/reel/Dg7rA2gCgan/", title: "The Soldier Who Fought WWII for 29 Years After It Ended 🤯 | Hiroo Onoda" }
+  // Instagram does not share cover pictures. Upload a cover image to GitHub and name it in "thumb".
+  { platform: "instagram", url: "https://www.instagram.com/reel/DgnRFOQocz0/", title: "What If Earth Stopped Spinning for Just 1 Second? 🌍", thumb: "wv-earth-spinning.jpg" },
+  { platform: "instagram", url: "https://www.instagram.com/reel/Dg7rA2gCgan/", title: "The Soldier Who Fought WWII for 29 Years After It Ended 🤯 | Hiroo Onoda", thumb: "wv-hiroo-onoda.jpg" }
 ];
 
 /* ===================== ENGINE ===================== */
@@ -216,7 +217,7 @@ const wvGrid = $("#wvgrid");
 const wvId = v => (v.url.match(/(?:shorts\/|reel\/|v=|youtu\.be\/)([\w-]+)/) || [])[1];
 wvGrid.innerHTML = WV_VIDEOS.map((v, i) => {
   const id = wvId(v), yt = v.platform === "youtube";
-  return `<article class="wv-card ${yt ? "yt" : "ig"}" tabindex="0" role="button" data-i="${i}" aria-label="Play ${esc(v.title)}">${yt ? `<img class="bg" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : ""}<span class="plat ib sm"><img data-i="${v.platform}" data-fb="${yt ? "YT" : "Ig"}" alt="" width="20" height="20"></span><span class="pbtn"></span><span class="cap">${esc(v.title)}</span></article>`;
+  return `<article class="wv-card ${yt ? "yt" : "ig"}" tabindex="0" role="button" data-i="${i}" aria-label="Play ${esc(v.title)}">${(v.thumb || yt) ? `<img class="bg" src="${esc(v.thumb || "https://img.youtube.com/vi/" + id + "/hqdefault.jpg")}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="plat ib sm"><img data-i="${v.platform}" data-fb="${yt ? "YT" : "Ig"}" alt="" width="20" height="20"></span><span class="pbtn"></span><span class="cap">${esc(v.title)}</span></article>`;
 }).join("");
 initIcons(wvGrid);
 function openWV(i) {
