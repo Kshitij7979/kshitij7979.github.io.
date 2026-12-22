@@ -2,73 +2,288 @@
    EDIT THIS PART ONLY. Everything below the line is the engine.
    ============================================================ */
 
-// Add your work here. Copy one block, fill it in, and put a comma after each block.
-// Remove the // at the start of each line to use an example.
-//
-// A VIDEO (type "video", needs a YouTube link):
-//   {
-//     type: "video",
-//     title: "Your project title",
-//     category: "Promo",
-//     description: "One or two lines about the project.",
-//     software: ["Premiere Pro", "After Effects"],
-//     youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-//   },
-//
-// A GRAPHIC DESIGN (type "design", needs an image file uploaded to GitHub, next to index.html):
-//   {
-//     type: "design",
-//     title: "Your design title",
-//     category: "Poster",
-//     description: "One or two lines about the design.",
-//     software: ["Photoshop"],
-//     image: "your-design.jpg"
-//   },
+// Each work item needs: type ("video" or "design"), title, category, description, software, note (the small label).
+// VIDEO sources (use one): youtube (link), instagram (reel link), or video (an .mp4 file uploaded to GitHub).
+//   Optional: thumbnail (cover image file), shape ("vertical" or "horizontal"), stat (for example "1.3M+ views").
+// DESIGN source: image (an image file uploaded to GitHub, next to index.html).
+// Items appear in this order; the video tab shows the first 9 and a "Show all" button for the rest.
 const PROJECTS = [
   {
-    type: "design",
-    title: "AllMiles Navi Mumbai Airport Cab Standee",
-    category: "Standee",
-    description: "Digital standee promoting AllMiles cab bookings at Navi Mumbai International Airport, with fares, app download QR codes and the pickup location.",
-    software: ["Gemini", "Photoshop"],
-    image: "allmiles-navi-mumbai-standee.jpg",
-    note: "Company work, AllMiles"
+    "type": "video",
+    "title": "Murud Janjira Fort",
+    "category": "Long-form",
+    "description": "Long-form sea fort exploration with clean fade-in transitions, Marathi captions and steady presenter pacing.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Edited for RoadWheel Rane",
+    "stat": "1.3M+ views",
+    "shape": "horizontal",
+    "youtube": "https://www.youtube.com/watch?v=Trz_S47EXgY"
   },
   {
-    type: "design",
-    title: "AllMiles Corporate Mobility B2B Flyer",
-    category: "Marketing",
-    description: "B2B flyer promoting AllMiles corporate cab services: fixed pricing, surge savings, airport transfers, employee commute and executive travel.",
-    software: ["Gemini", "Photoshop"],
-    image: "allmiles-b2b-flyer.jpg",
-    note: "Company work, AllMiles"
+    "type": "video",
+    "title": "AllMiles: IPL Finals Fever Contest",
+    "category": "Reels",
+    "description": "High-energy sports campaign reel with textured orange and navy backdrops, sharp geometric shard transitions and kinetic typography.",
+    "software": [
+      "After Effects",
+      "Premiere Pro"
+    ],
+    "note": "Company work, AllMiles",
+    "shape": "vertical",
+    "instagram": "https://www.instagram.com/reel/DWbgsASkYVP/",
+    "thumbnail": "allmiles-ipl-cover.jpg"
   },
   {
-    type: "design",
-    title: "AllMiles Ride Booking WhatsApp Broadcast",
-    category: "Marketing",
-    description: "WhatsApp broadcast creative promoting AllMiles ride bookings, with fixed fares, high cab availability, service benefits and a discount code.",
-    software: ["Gemini", "Photoshop"],
-    image: "allmiles-whatsapp-broadcast.jpg",
-    note: "Company work, AllMiles"
+    "type": "video",
+    "title": "Comet Shoes: Indian Sneaker Market Story",
+    "category": "Reels",
+    "description": "Presenter-led brand story on the Indian sneaker market, with animated captions, B-roll and warm light-leak transitions.",
+    "software": [
+      "Premiere Pro",
+      "After Effects",
+      "Gemini"
+    ],
+    "note": "Brand story, Comet Shoes",
+    "shape": "vertical",
+    "video": "vid-comet-shoes.mp4",
+    "thumbnail": "vid-comet-shoes.jpg"
   },
   {
-    type: "design",
-    title: "AllMiles Premium Cabs Airport Standee",
-    category: "Standee",
-    description: "Standee for AllMiles premium sedan and SUV rides, with a discount code, the pickup pillar location and QR codes to book.",
-    software: ["Photoshop"],
-    image: "allmiles-premium-cabs-standee.jpg",
-    note: "Company work, AllMiles"
+    "type": "video",
+    "title": "AllMiles: Mumbai Hustle Commercial",
+    "category": "Reels",
+    "description": "Corporate commute spot contrasting Mumbai's fast skyline with comfortable backseat rides, with smooth pacing, motion-blurred car shots and clear text hierarchy.",
+    "software": [
+      "Premiere Pro",
+      "Higgsfield"
+    ],
+    "note": "Company work, AllMiles",
+    "shape": "vertical",
+    "instagram": "https://www.instagram.com/reel/DUniDFiCPdX/",
+    "thumbnail": "allmiles-mumbai-hustle-cover.jpg"
   },
   {
-    type: "design",
-    title: "Spider-Man Spider-Verse Sneaker Ad",
-    category: "Product Ad",
-    description: "Personal concept ad for Spider-Verse-inspired sneakers, built around red-and-blue comic styling and comfort.",
-    software: ["Canva", "Photoshop"],
-    image: "spiderman-shoes.jpg",
-    note: "Personal concept"
+    "type": "video",
+    "title": "Sinhgad Fort, Part 3",
+    "category": "Long-form",
+    "description": "Historical trek episode with stylised black-and-white recap graphics, storytelling pace and Marathi subtitles.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Edited for RoadWheel Rane",
+    "stat": "977K+ views",
+    "shape": "horizontal",
+    "youtube": "https://www.youtube.com/watch?v=9f_4qyzpMBM"
+  },
+  {
+    "type": "video",
+    "title": "AllMiles x Tokyo Drift: Peak Hour Traffic",
+    "category": "Reels",
+    "description": "Pop-culture mashup of Tokyo Drift clips and an AI-generated AllMiles sedan shot, paced for social engagement.",
+    "software": [
+      "After Effects"
+    ],
+    "note": "Company work, AllMiles",
+    "shape": "vertical",
+    "instagram": "https://www.instagram.com/reel/DVEMYcAiLtp/",
+    "thumbnail": "allmiles-tokyo-drift-cover.jpg"
+  },
+  {
+    "type": "video",
+    "title": "Memory Price Alert 2027: RAM & SSD Explainer",
+    "category": "Reels",
+    "description": "59-second talking-head tech reel on rising RAM and SSD prices, with motion graphics, hardware B-roll and a price-increase graphic.",
+    "software": [
+      "Claude",
+      "Gemini",
+      "Premiere Pro"
+    ],
+    "note": "Personal concept",
+    "shape": "vertical",
+    "video": "vid-ram-ssd.mp4",
+    "thumbnail": "vid-ram-ssd.jpg"
+  },
+  {
+    "type": "video",
+    "title": "Khushi: Facebook Performance Bonus Explained",
+    "category": "Reels",
+    "description": "17-second Hinglish reel explaining Facebook's Performance bonus, with animated captions, an animated ₹500 note and 3D-tilted phone mockups.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Made for Khushi",
+    "shape": "vertical",
+    "video": "vid-khushi-facebook.mp4",
+    "thumbnail": "vid-khushi-facebook.jpg"
+  },
+  {
+    "type": "video",
+    "title": "AllMiles: Happy Customer Testimonial",
+    "category": "Reels",
+    "description": "Branded customer testimonial reel with an animated title card, Mumbai skyline graphics and clean speech-bubble framing.",
+    "note": "Company work, AllMiles",
+    "shape": "vertical",
+    "instagram": "https://www.instagram.com/reel/DaUf_XYgOVy/",
+    "thumbnail": "allmiles-testimonial-cover.jpg"
+  },
+  {
+    "type": "video",
+    "title": "Lohagad Fort Secret Passage",
+    "category": "Long-form",
+    "description": "On-location fort architecture vlog with unhurried documentary pacing and Marathi subtitles.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Edited for RoadWheel Rane",
+    "stat": "320K+ views",
+    "shape": "horizontal",
+    "youtube": "https://www.youtube.com/watch?v=r6slUq72VqU"
+  },
+  {
+    "type": "video",
+    "title": "Kulaba Fort, Alibag",
+    "category": "Long-form",
+    "description": "Coastal fort walkthrough combining gimbal movement, historical narration and clean captions.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Edited for RoadWheel Rane",
+    "stat": "232K+ views",
+    "shape": "horizontal",
+    "youtube": "https://www.youtube.com/watch?v=3LYHSZv_fGU"
+  },
+  {
+    "type": "video",
+    "title": "Ramshej Fort Trek",
+    "category": "Long-form",
+    "description": "Long-form historical trek documentary with wide hillside framing, Marathi subtitles and branded overlays.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Edited for RoadWheel Rane",
+    "stat": "225K+ views",
+    "shape": "horizontal",
+    "youtube": "https://www.youtube.com/watch?v=QAw3MSdnfLk"
+  },
+  {
+    "type": "video",
+    "title": "Padmadurg Sea Fort",
+    "category": "Long-form",
+    "description": "On-location sea fort history vlog with steady medium framing, captions and channel branding.",
+    "software": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "note": "Edited for RoadWheel Rane",
+    "stat": "207K+ views",
+    "shape": "horizontal",
+    "youtube": "https://www.youtube.com/watch?v=1mP9Ov5bRqE"
+  },
+  {
+    "type": "video",
+    "title": "PUBG Mobile Electric Logo Reveal",
+    "category": "Motion Graphics",
+    "description": "6-second logo reveal with glowing gold electric arcs tracing the PUBG MOBILE logo on a dark reflective floor.",
+    "software": [
+      "After Effects"
+    ],
+    "note": "Personal concept",
+    "shape": "horizontal",
+    "video": "vid-pubg-logo.mp4",
+    "thumbnail": "vid-pubg-logo.jpg"
+  },
+  {
+    "type": "video",
+    "title": "HORIZON: Advanced Glitch Text Reveal",
+    "category": "Motion Graphics",
+    "description": "5-second glitch title animation where digital blocks and particles assemble into a neon-green HORIZON title.",
+    "software": [
+      "After Effects"
+    ],
+    "note": "Personal project",
+    "shape": "horizontal",
+    "video": "vid-horizon-glitch.mp4",
+    "thumbnail": "vid-horizon-glitch.jpg"
+  },
+  {
+    "type": "video",
+    "title": "KB Colourful Gradient Logo Reveal",
+    "category": "Motion Graphics",
+    "description": "3-second logo reveal where a purple-to-blue light sweep reveals a KB monogram on a dark background.",
+    "software": [
+      "After Effects"
+    ],
+    "note": "Personal project",
+    "shape": "horizontal",
+    "video": "vid-kb-reveal.mp4",
+    "thumbnail": "vid-kb-reveal.jpg"
+  },
+  {
+    "type": "design",
+    "title": "AllMiles Navi Mumbai Airport Cab Standee",
+    "category": "Standee",
+    "description": "Digital standee promoting AllMiles cab bookings at Navi Mumbai International Airport, with fares, app download QR codes and the pickup location.",
+    "software": [
+      "Gemini",
+      "Photoshop"
+    ],
+    "image": "allmiles-navi-mumbai-standee.jpg",
+    "note": "Company work, AllMiles"
+  },
+  {
+    "type": "design",
+    "title": "AllMiles Corporate Mobility B2B Flyer",
+    "category": "Marketing",
+    "description": "B2B flyer promoting AllMiles corporate cab services: fixed pricing, surge savings, airport transfers, employee commute and executive travel.",
+    "software": [
+      "Gemini",
+      "Photoshop"
+    ],
+    "image": "allmiles-b2b-flyer.jpg",
+    "note": "Company work, AllMiles"
+  },
+  {
+    "type": "design",
+    "title": "AllMiles Ride Booking WhatsApp Broadcast",
+    "category": "Marketing",
+    "description": "WhatsApp broadcast creative promoting AllMiles ride bookings, with fixed fares, high cab availability, service benefits and a discount code.",
+    "software": [
+      "Gemini",
+      "Photoshop"
+    ],
+    "image": "allmiles-whatsapp-broadcast.jpg",
+    "note": "Company work, AllMiles"
+  },
+  {
+    "type": "design",
+    "title": "AllMiles Premium Cabs Airport Standee",
+    "category": "Standee",
+    "description": "Standee for AllMiles premium sedan and SUV rides, with a discount code, the pickup pillar location and QR codes to book.",
+    "software": [
+      "Photoshop"
+    ],
+    "image": "allmiles-premium-cabs-standee.jpg",
+    "note": "Company work, AllMiles"
+  },
+  {
+    "type": "design",
+    "title": "Spider-Man Spider-Verse Sneaker Ad",
+    "category": "Product Ad",
+    "description": "Personal concept ad for Spider-Verse-inspired sneakers, built around red-and-blue comic styling and comfort.",
+    "software": [
+      "Canva",
+      "Photoshop"
+    ],
+    "image": "spiderman-shoes.jpg",
+    "note": "Personal concept"
   }
 ];
 
@@ -85,9 +300,11 @@ const WV_VIDEOS = [
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ytId = u => { const m = (u || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; };
+const igId = u => ((u || "").match(/reel\/([\w-]+)/) || [])[1];
 
-const grid = $("#grid"), filters = $("#filters"), tabs = $(".tabs");
-let activeType = "video", activeCat = "All";
+const grid = $("#grid"), filters = $("#filters"), tabs = $(".tabs"), moreBtn = $("#more");
+const LIMIT = 9;
+let activeType = "video", activeCat = "All", expanded = false;
 const ofType = () => PROJECTS.filter(p => (p.type || "video") === activeType);
 
 function renderFilters() {
@@ -102,21 +319,25 @@ function renderGrid() {
   if (!list.length) {
     grid.innerHTML = [1, 2, 3].map(() =>
       `<article class="card glass ph"><div class="thumb"></div><div class="body"><h3>Coming soon</h3><p>New ${activeType === "video" ? "videos are" : "designs are"} being added.</p></div></article>`).join("");
-    return;
+    moreBtn.hidden = true; return;
   }
-  grid.innerHTML = list.filter(p => activeCat === "All" || p.category === activeCat).map(p => {
+  const shown = list.filter(p => activeCat === "All" || p.category === activeCat);
+  const cut = activeType === "video" && !expanded && shown.length > LIMIT;
+  grid.innerHTML = (cut ? shown.slice(0, LIMIT) : shown).map(p => {
     const i = PROJECTS.indexOf(p), id = ytId(p.youtube);
     const img = p.thumbnail || p.image || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
     return `<article class="card glass tilt" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(p.title)}">
-      <div class="thumb">${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">` : ""}<span class="pbtn"></span></div>
-      <div class="body"><span class="tag">${esc(p.category)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+      <div class="thumb${p.shape === "vertical" ? " vert" : ""}">${img ? `<img src="${esc(img)}" alt="${activeType === "design" ? esc(p.title) : ""}" loading="lazy" onerror="this.remove()">` : ""}<span class="pbtn"></span></div>
+      <div class="body"><span class="tag">${esc(p.category)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}${p.stat ? `<span class="note stat">${esc(p.stat)}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
       <div class="sw">${(p.software || []).map(s => `<span>${esc(s)}</span>`).join("")}</div></div></article>`;
   }).join("");
+  moreBtn.hidden = !(activeType === "video" && shown.length > LIMIT);
+  moreBtn.textContent = expanded ? "Show fewer" : `Show all ${shown.length} videos`;
 }
 
 tabs.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  activeType = b.dataset.type; activeCat = "All";
+  activeType = b.dataset.type; activeCat = "All"; expanded = false;
   tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
   renderFilters(); renderGrid();
 });
@@ -124,21 +345,31 @@ filters.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   activeCat = b.dataset.cat; renderFilters(); renderGrid();
 });
+moreBtn.addEventListener("click", () => { expanded = !expanded; renderGrid(); });
 
 /* Videos play inside the site; designs open large */
 const dlg = $("#dlg"), stage = $("#stage");
 function openProject(i) {
   const p = PROJECTS[i]; if (!p) return;
-  const id = ytId(p.youtube), pic = p.image || p.thumbnail;
-  if (id) {
-    stage.className = "";
-    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  } else if (pic) {
+  const yid = ytId(p.youtube), iid = igId(p.instagram), vert = p.shape === "vertical";
+  let ext = "";
+  if (p.video) {
+    stage.className = vert ? "tall" : "";
+    stage.innerHTML = `<video src="${esc(p.video)}" ${p.thumbnail ? `poster="${esc(p.thumbnail)}"` : ""} controls autoplay playsinline></video>`;
+  } else if (yid) {
+    stage.className = vert ? "tall" : "";
+    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yid}?autoplay=1&rel=0&playsinline=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    ext = `<a href="${esc(p.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a>`;
+  } else if (iid) {
+    stage.className = "tall ig";
+    stage.innerHTML = `<iframe src="https://www.instagram.com/reel/${iid}/embed/" title="${esc(p.title)}" scrolling="no" allow="encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    ext = `<a href="${esc(p.instagram)}" target="_blank" rel="noopener">Open on Instagram</a>`;
+  } else if (p.image || p.thumbnail) {
     stage.className = "img";
-    stage.innerHTML = `<img src="${esc(pic)}" alt="${esc(p.title)}">`;
+    stage.innerHTML = `<img src="${esc(p.image || p.thumbnail)}" alt="${esc(p.title)}">`;
   } else return;
   const sw = (p.software || []).join(", ");
-  $("#info").innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${p.note ? `<p class="stack">${esc(p.note)}</p>` : ""}${sw ? `<p class="stack">Software used: ${esc(sw)}</p>` : ""}`;
+  $("#info").innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${p.note ? `<p class="stack">${esc(p.note)}</p>` : ""}${sw ? `<p class="stack">Software used: ${esc(sw)}</p>` : ""}${ext ? `<p class="stack">${ext}</p>` : ""}`;
   dlg.showModal();
 }
 grid.addEventListener("click", e => { const c = e.target.closest(".card[data-i]"); if (c) openProject(+c.dataset.i); });
